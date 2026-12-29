@@ -1,213 +1,215 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>2027년 신년축복기도</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; background: #f1f5f9; color: #1e293b; padding: 20px 14px; line-height: 1.5; }
-    .container { max-width: 680px; margin: 0 auto; background: #ffffff; padding: 28px 20px; border-radius: 16px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06); }
-    .header { text-align: center; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 2px solid #e2e8f0; }
-    .header h1 { font-size: 24px; font-weight: 800; color: #0f172a; margin-bottom: 6px; }
-    .header p { font-size: 14px; color: #64748b; }
-    .month-section { margin-bottom: 28px; }
-    .month-title { font-size: 18px; font-weight: 700; color: #1e3a8a; margin-bottom: 12px; padding-left: 4px; }
-    .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
-    .day-header { text-align: center; font-size: 13px; font-weight: 700; padding: 6px 0; color: #64748b; }
-    .day-header.sun { color: #ef4444; }
-    .day-header.sat { color: #3b82f6; }
-    .day-cell { min-height: 68px; border: 1px solid #e2e8f0; border-radius: 10px; padding: 6px 4px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; background: #f8fafc; color: #94a3b8; font-size: 14px; }
-    .day-cell.empty { background: transparent; border: none; }
-    .day-cell.active { background: #eff6ff; border: 2px solid #3b82f6; color: #1e293b; cursor: pointer; }
-    .day-cell.active:hover { background: #dbeafe; }
-    .day-cell.full { background: #fef2f2; border-color: #ef4444; }
-    .day-num { font-weight: 700; font-size: 15px; }
-    .badge { font-size: 11px; font-weight: 700; padding: 2px 6px; border-radius: 999px; background: #2563eb; color: #ffffff; white-space: nowrap; }
-    .day-cell.full .badge { background: #dc2626; }
-    .hidden { display: none !important; }
-    .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; gap: 10px; }
-    .back-btn { padding: 10px 16px; font-size: 14px; font-weight: 700; color: #334155; background: #e2e8f0; border: none; border-radius: 10px; cursor: pointer; }
-    .back-btn:hover { background: #cbd5e1; }
-    .selected-date-title { font-size: 19px; font-weight: 800; color: #1e3a8a; }
-    .slot-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
-    .slot-row { display: grid; grid-template-columns: 36px 1fr 1fr; gap: 8px; align-items: center; }
-    .slot-num { font-size: 14px; font-weight: 700; color: #64748b; text-align: center; }
-    input { width: 100%; padding: 11px 12px; font-size: 15px; border: 1px solid #cbd5e1; border-radius: 8px; background: #f8fafc; }
-    input:focus { outline: none; border-color: #2563eb; background: #ffffff; }
-    .save-btn { width: 100%; padding: 15px; font-size: 16px; font-weight: 700; color: #ffffff; background: #2563eb; border: none; border-radius: 10px; cursor: pointer; }
-    .save-btn:hover { background: #1d4ed8; }
-    .save-btn:disabled { background: #94a3b8; cursor: not-allowed; }
-    .status-msg { margin-top: 14px; padding: 12px; border-radius: 8px; text-align: center; font-size: 14px; font-weight: 600; }
-    .status-msg.ok { background: #dcfce7; color: #166534; }
-    .status-msg.err { background: #fee2e2; color: #991b1b; }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>2027년 신년축복기도</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, "Malgun Gothic", sans-serif; background: #f1f5f9; color: #1e293b; padding: 20px 12px; }
+.container { max-width: 680px; margin: 0 auto; background: #fff; padding: 24px 18px; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
+.header { text-align: center; margin-bottom: 20px; padding-bottom: 14px; border-bottom: 2px solid #e2e8f0; }
+.header h1 { font-size: 23px; font-weight: 800; color: #0f172a; margin-bottom: 6px; }
+.header p { font-size: 14px; color: #64748b; }
+.month-section { margin-bottom: 24px; }
+.month-title { font-size: 17px; font-weight: 700; color: #1e3a8a; margin-bottom: 10px; }
+.calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
+.day-header { text-align: center; font-size: 13px; font-weight: 700; padding: 4px 0; color: #64748b; }
+.day-header.sun { color: #ef4444; }
+.day-header.sat { color: #3b82f6; }
+.day-cell { min-height: 64px; border: 1px solid #e2e8f0; border-radius: 10px; padding: 6px 2px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; background: #f8fafc; color: #94a3b8; }
+.day-cell.empty { background: transparent; border: none; }
+.day-cell.active { background: #eff6ff; border: 2px solid #3b82f6; color: #1e293b; cursor: pointer; }
+.day-cell.active:hover { background: #dbeafe; }
+.day-cell.full { background: #fef2f2; border-color: #ef4444; }
+.day-num { font-weight: 700; font-size: 15px; }
+.badge { font-size: 11px; font-weight: 700; padding: 2px 5px; border-radius: 99px; background: #2563eb; color: #fff; }
+.day-cell.full .badge { background: #dc2626; }
+.hidden { display: none !important; }
+.top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+.back-btn { padding: 9px 14px; font-size: 14px; font-weight: 700; color: #334155; background: #e2e8f0; border: none; border-radius: 8px; cursor: pointer; }
+.selected-date-title { font-size: 18px; font-weight: 800; color: #1e3a8a; }
+.slot-list { display: flex; flex-direction: column; gap: 9px; margin-bottom: 18px; }
+.slot-row { display: grid; grid-template-columns: 32px 1fr 1fr; gap: 8px; align-items: center; }
+.slot-num { font-size: 14px; font-weight: 700; color: #64748b; text-align: center; }
+input { width: 100%; padding: 10px; font-size: 15px; border: 1px solid #cbd5e1; border-radius: 8px; background: #f8fafc; }
+input:focus { outline: none; border-color: #2563eb; background: #fff; }
+.save-btn { width: 100%; padding: 14px; font-size: 16px; font-weight: 700; color: #fff; background: #2563eb; border: none; border-radius: 10px; cursor: pointer; }
+.save-btn:disabled { background: #94a3b8; }
+.status-msg { margin-top: 12px; padding: 11px; border-radius: 8px; text-align: center; font-size: 14px; font-weight: 600; }
+.status-msg.ok { background: #dcfce7; color: #166534; }
+.status-msg.err { background: #fee2e2; color: #991b1b; }
+</style>
 </head>
 <body>
-  <div class="container">
-    <div class="header">
-      <h1>2027년 신년축복기도</h1>
-      <p id="subDesc">신청하실 날짜(수요일 · 금요일)를 선택해 주세요.</p>
-    </div>
-
-    <div id="calendarView">
-      <div id="loadingBanner" style="text-align:center; padding:12px; color:#2563eb; font-weight:600;">
-        신청 현황을 불러오는 중입니다...
-      </div>
-      <div id="calendarsContainer"></div>
-    </div>
-
-    <div id="detailView" class="hidden">
-      <div class="top-bar">
-        <button type="button" class="back-btn" id="backBtn">← 달력으로 돌아가기</button>
-        <div class="selected-date-title" id="detailDateTitle"></div>
-      </div>
-      <div class="slot-list" id="slotList"></div>
-      <button type="button" class="save-btn" id="saveBtn">저장하기</button>
-      <div id="statusMsg" class="status-msg hidden"></div>
-    </div>
+<div class="container">
+  <div class="header">
+    <h1>2027년 신년축복기도</h1>
+    <p id="subDesc">신청하실 날짜(수요일 · 금요일)를 선택해 주세요.</p>
   </div>
+  <div id="calendarView">
+    <div id="notice" style="text-align:center; font-size:13px; color:#2563eb; margin-bottom:10px;"></div>
+    <div id="calendarsContainer"></div>
+  </div>
+  <div id="detailView" class="hidden">
+    <div class="top-bar">
+      <button type="button" class="back-btn" id="backBtn">← 달력으로 돌아가기</button>
+      <div class="selected-date-title" id="detailDateTitle"></div>
+    </div>
+    <div class="slot-list" id="slotList"></div>
+    <button type="button" class="save-btn" id="saveBtn">저장하기</button>
+    <div id="statusMsg" class="status-msg hidden"></div>
+  </div>
+</div>
+<script>
+const DATES = {
+  "2027-01-06":"1월 6일 (수)","2027-01-08":"1월 8일 (금)",
+  "2027-01-13":"1월 13일 (수)","2027-01-15":"1월 15일 (금)",
+  "2027-01-20":"1월 20일 (수)","2027-01-22":"1월 22일 (금)",
+  "2027-01-27":"1월 27일 (수)","2027-01-29":"1월 29일 (금)",
+  "2027-02-03":"2월 3일 (수)","2027-02-05":"2월 5일 (금)",
+  "2027-02-10":"2월 10일 (수)","2027-02-12":"2월 12일 (금)",
+  "2027-02-17":"2월 17일 (수)","2027-02-19":"2월 19일 (금)",
+  "2027-02-24":"2월 24일 (수)","2027-02-26":"2월 26일 (금)"
+};
+let cfg = null, allSlots = {}, selDate = null;
 
-  <script>
-    const TARGET_DATES = {
-      "2027-01-06": "1월 6일 (수)", "2027-01-08": "1월 8일 (금)",
-      "2027-01-13": "1월 13일 (수)", "2027-01-15": "1월 15일 (금)",
-      "2027-01-20": "1월 20일 (수)", "2027-01-22": "1월 22일 (금)",
-      "2027-01-27": "1월 27일 (수)", "2027-01-29": "1월 29일 (금)",
-      "2027-02-03": "2월 3일 (수)", "2027-02-05": "2월 5일 (금)",
-      "2027-02-10": "2월 10일 (수)", "2027-02-12": "2월 12일 (금)",
-      "2027-02-17": "2월 17일 (수)", "2027-02-19": "2월 19일 (금)",
-      "2027-02-24": "2월 24일 (수)", "2027-02-26": "2월 26일 (금)"
-    };
-
-    let supabaseClient = null;
-    let allSlots = {};
-    let currentSelectedDate = null;
-
-    function loadScript() {
-      return new Promise((resolve, reject) => {
-        if (window.supabase) return resolve();
-        const s = document.createElement('script');
-        s.src = 'https://jsdelivr.net' + '@supabase/supabase-js@2';
-        s.onload = resolve;
-        s.onerror = () => reject(new Error('라이브러리 로드 실패'));
-        document.head.appendChild(s);
-      });
+function renderCalendars() {
+  const box = document.getElementById('calendarsContainer');
+  box.innerHTML = '';
+  const months = [
+    { y: 2027, m: 1, title: '2027년 1월', first: 5, days: 31 },
+    { y: 2027, m: 2, title: '2027년 2월', first: 1, days: 28 }
+  ];
+  months.forEach(mo => {
+    const sec = document.createElement('div');
+    sec.className = 'month-section';
+    sec.innerHTML = '<div class="month-title">' + mo.title + '</div>';
+    const grid = document.createElement('div');
+    grid.className = 'calendar-grid';
+    ['일','월','화','수','목','금','토'].forEach((w, i) => {
+      const dh = document.createElement('div');
+      dh.className = 'day-header' + (i===0?' sun':i===6?' sat':'');
+      dh.textContent = w;
+      grid.appendChild(dh);
+    });
+    for (let i=0; i<mo.first; i++) {
+      const em = document.createElement('div');
+      em.className = 'day-cell empty';
+      grid.appendChild(em);
     }
-
-    async function initSupabase() {
-      await loadScript();
-      const res = await fetch('/api/config');
-      if (!res.ok) throw new Error('서버 설정 로드 실패');
-      const { url, anonKey } = await res.json();
-      supabaseClient = window.supabase.createClient(url, anonKey);
-    }
-
-    async function loadAllData() {
-      const banner = document.getElementById('loadingBanner');
-      banner.classList.remove('hidden');
-      try {
-        if (!supabaseClient) await initSupabase();
-        const { data, error } = await supabaseClient.from('blessing_slots').select('*');
-        if (error) throw error;
-        allSlots = {};
-        (data || []).forEach(row => {
-          allSlots[row.id] = { name: row.name || '', parish: row.parish || '' };
-        });
-        banner.classList.add('hidden');
-      } catch (e) {
-        banner.textContent = '연결 오류: ' + (e.message || '설정을 확인해 주세요.');
-        banner.style.color = '#dc2626';
-      }
-      renderCalendars();
-    }
-
-    function getFilledCount(dateStr) {
-      let count = 0;
-      for (let i = 1; i <= 10; i++) {
-        const item = allSlots[dateStr + '_' + i];
-        if (item && item.name.trim() !== '') count++;
-      }
-      return count;
-    }
-
-    function renderCalendars() {
-      const container = document.getElementById('calendarsContainer');
-      container.innerHTML = '';
-      const months = [
-        { year: 2027, month: 1, label: '2027년 1월', firstDay: 5, daysInMonth: 31 },
-        { year: 2027, month: 2, label: '2027년 2월', firstDay: 1, daysInMonth: 28 }
-      ];
-      months.forEach(m => {
-        const section = document.createElement('div');
-        section.className = 'month-section';
-        const title = document.createElement('div');
-        title.className = 'month-title';
-        title.textContent = m.label;
-        section.appendChild(title);
-
-        const grid = document.createElement('div');
-        grid.className = 'calendar-grid';
-        const weekdays = ['일', '월', '화', '수', '목', '금', '토'];
-        weekdays.forEach((d, idx) => {
-          const dh = document.createElement('div');
-          dh.className = 'day-header' + (idx === 0 ? ' sun' : idx === 6 ? ' sat' : '');
-          dh.textContent = d;
-          grid.appendChild(dh);
-        });
-        for (let i = 0; i < m.firstDay; i++) {
-          const empty = document.createElement('div');
-          empty.className = 'day-cell empty';
-          grid.appendChild(empty);
+    for (let d=1; d<=mo.days; d++) {
+      const ds = mo.y + '-' + String(mo.m).padStart(2,'0') + '-' + String(d).padStart(2,'0');
+      const cell = document.createElement('div');
+      cell.className = 'day-cell';
+      cell.innerHTML = '<div class="day-num">' + d + '</div>';
+      if (DATES[ds]) {
+        let cnt = 0;
+        for (let k=1; k<=10; k++) {
+          if (allSlots[ds+'_'+k] && allSlots[ds+'_'+k].name.trim() !== '') cnt++;
         }
-        for (let day = 1; day <= m.daysInMonth; day++) {
-          const mm = String(m.month).padStart(2, '0');
-          const dd = String(day).padStart(2, '0');
-          const dateStr = m.year + '-' + mm + '-' + dd;
-          const isTarget = Boolean(TARGET_DATES[dateStr]);
-
-          const cell = document.createElement('div');
-          cell.className = 'day-cell';
-          const numEl = document.createElement('div');
-          numEl.className = 'day-num';
-          numEl.textContent = day;
-          cell.appendChild(numEl);
-
-          if (isTarget) {
-            const count = getFilledCount(dateStr);
-            cell.classList.add('active');
-            if (count >= 10) cell.classList.add('full');
-            const badge = document.createElement('div');
-            badge.className = 'badge';
-            badge.textContent = count + '/10명';
-            cell.appendChild(badge);
-            cell.addEventListener('click', () => openDetail(dateStr));
-          }
-          grid.appendChild(cell);
-        }
-        section.appendChild(grid);
-        container.appendChild(section);
-      });
+        cell.classList.add('active');
+        if (cnt >= 10) cell.classList.add('full');
+        const bd = document.createElement('div');
+        bd.className = 'badge';
+        bd.textContent = cnt + '/10명';
+        cell.appendChild(bd);
+        cell.onclick = () => openDetail(ds);
+      }
+      grid.appendChild(cell);
     }
+    sec.appendChild(grid);
+    box.appendChild(sec);
+  });
+}
 
-    function openDetail(dateStr) {
-      currentSelectedDate = dateStr;
-      document.getElementById('calendarView').classList.add('hidden');
-      document.getElementById('detailView').classList.remove('hidden');
-      document.getElementById('subDesc').textContent = '이름과 교구를 입력한 뒤 아래 저장하기 버튼을 눌러주세요.';
-      document.getElementById('detailDateTitle').textContent = TARGET_DATES[dateStr];
-      const statusMsg = document.getElementById('statusMsg');
-      statusMsg.className = 'status-msg hidden';
+async function loadData() {
+  const notice = document.getElementById('notice');
+  notice.textContent = '데이터 동기화 중...';
+  try {
+    if (!cfg) {
+      const r = await fetch('/api/config');
+      cfg = await r.json();
+    }
+    const res = await fetch(cfg.url + '/rest/v1/blessing_slots?select=*', {
+      headers: { 'apikey': cfg.anonKey, 'Authorization': 'Bearer ' + cfg.anonKey }
+    });
+    if (!res.ok) throw new Error('DB 조회 오류');
+    const rows = await res.json();
+    allSlots = {};
+    rows.forEach(r => { allSlots[r.id] = { name: r.name || '', parish: r.parish || '' }; });
+    notice.textContent = '';
+  } catch (e) {
+    notice.textContent = '연결 확인: ' + e.message;
+    notice.style.color = '#dc2626';
+  }
+  renderCalendars();
+}
 
-      const slotList = document.getElementById('slotList');
-      slotList.innerHTML = '';
-      for (let i = 1; i <= 10; i++) {
-        const existing = allSlots[dateStr + '_' + i] || { name: '', parish: '' };
-        const row = document.createElement('div');
-        row.className = 'slot-row';
-        const num = document.createElement('div');
-        num.className = 'slot-num';
-        num.textContent = i + '.';
-        const nameInput = document.createElement('input');
-        nameInput.type = 'text';
-        nameInput.placeholder = '이름';
+function openDetail(ds) {
+  selDate = ds;
+  document.getElementById('calendarView').classList.add('hidden');
+  document.getElementById('detailView').classList.remove('hidden');
+  document.getElementById('subDesc').textContent = '이름과 교구를 입력한 뒤 저장하기를 눌러주세요.';
+  document.getElementById('detailDateTitle').textContent = DATES[ds];
+  document.getElementById('statusMsg').className = 'status-msg hidden';
+  const list = document.getElementById('slotList');
+  list.innerHTML = '';
+  for (let i=1; i<=10; i++) {
+    const ex = allSlots[ds+'_'+i] || { name: '', parish: '' };
+    const row = document.createElement('div');
+    row.className = 'slot-row';
+    row.innerHTML = '<div class="slot-num">' + i + '.</div>' +
+      '<input type="text" id="n_'+i+'" placeholder="이름" value="'+ex.name.replace(/"/g,'&quot;')+'" />' +
+      '<input type="text" id="p_'+i+'" placeholder="교구" value="'+ex.parish.replace(/"/g,'&quot;')+'" />';
+    list.appendChild(row);
+  }
+}
+
+document.getElementById('backBtn').onclick = () => {
+  document.getElementById('detailView').classList.add('hidden');
+  document.getElementById('calendarView').classList.remove('hidden');
+  document.getElementById('subDesc').textContent = '신청하실 날짜(수요일 · 금요일)를 선택해 주세요.';
+  loadData();
+};
+
+document.getElementById('saveBtn').onclick = async () => {
+  if (!selDate) return;
+  const btn = document.getElementById('saveBtn');
+  const msg = document.getElementById('statusMsg');
+  btn.disabled = true; btn.textContent = '저장 중...';
+  msg.className = 'status-msg hidden';
+  try {
+    const payload = [];
+    for (let i=1; i<=10; i++) {
+      const name = document.getElementById('n_'+i).value.trim();
+      const parish = document.getElementById('p_'+i).value.trim();
+      payload.push({ id: selDate+'_'+i, blessing_date: selDate, slot_number: i, name, parish });
+    }
+    const res = await fetch(cfg.url + '/rest/v1/blessing_slots', {
+      method: 'POST',
+      headers: {
+        'apikey': cfg.anonKey,
+        'Authorization': 'Bearer ' + cfg.anonKey,
+        'Content-Type': 'application/json',
+        'Prefer': 'resolution=merge-duplicates'
+      },
+      body: JSON.stringify(payload)
+    });
+    if (!res.ok) throw new Error('저장 실패 (' + res.status + ')');
+    payload.forEach(r => { allSlots[r.id] = { name: r.name, parish: r.parish }; });
+    msg.textContent = '저장되었습니다!';
+    msg.className = 'status-msg ok';
+  } catch (e) {
+    msg.textContent = e.message;
+    msg.className = 'status-msg err';
+  } finally {
+    btn.disabled = false; btn.textContent = '저장하기';
+  }
+};
+
+renderCalendars();
+loadData();
+</script>
+</body>
+</html>
