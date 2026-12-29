@@ -14,7 +14,7 @@ body { font-family: -apple-system, BlinkMacSystemFont, "Malgun Gothic", sans-ser
 .month-section { margin-bottom: 24px; }
 .month-title { font-size: 17px; font-weight: 700; color: #1e3a8a; margin-bottom: 10px; }
 .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
-.day-header { text-align: center; font-size: 13px; font-weight: 700; padding: 4px 0; color: #64748b; }
+.day-header { text-align: center; font-size: 13px; font-weight: 700; padding: 6px 0; color: #64748b; }
 .day-header.sun { color: #ef4444; }
 .day-header.sat { color: #3b82f6; }
 .day-cell { min-height: 64px; border: 1px solid #e2e8f0; border-radius: 10px; padding: 6px 2px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; background: #f8fafc; color: #94a3b8; }
@@ -131,10 +131,12 @@ async function loadData() {
       const r = await fetch('/api/config');
       cfg = await r.json();
     }
-    const res = await fetch(cfg.url + '/rest/v1/blessing_slots?select=*', {
-      headers: { 'apikey': cfg.anonKey, 'Authorization': 'Bearer ' + cfg.anonKey }
+    const cleanUrl = cfg.url.trim().replace(/\/+$/, '');
+    const cleanKey = cfg.anonKey.trim();
+    const res = await fetch(cleanUrl + '/rest/v1/blessing_slots?select=*', {
+      headers: { 'apikey': cleanKey }
     });
-    if (!res.ok) throw new Error('DB 조회 오류');
+    if (!res.ok) throw new Error('DB 조회 오류 (' + res.status + ')');
     const rows = await res.json();
     allSlots = {};
     rows.forEach(r => { allSlots[r.id] = { name: r.name || '', parish: r.parish || '' }; });
@@ -180,17 +182,18 @@ document.getElementById('saveBtn').onclick = async () => {
   btn.disabled = true; btn.textContent = '저장 중...';
   msg.className = 'status-msg hidden';
   try {
+    const cleanUrl = cfg.url.trim().replace(/\/+$/, '');
+    const cleanKey = cfg.anonKey.trim();
     const payload = [];
     for (let i=1; i<=10; i++) {
       const name = document.getElementById('n_'+i).value.trim();
       const parish = document.getElementById('p_'+i).value.trim();
       payload.push({ id: selDate+'_'+i, blessing_date: selDate, slot_number: i, name, parish });
     }
-    const res = await fetch(cfg.url + '/rest/v1/blessing_slots', {
+    const res = await fetch(cleanUrl + '/rest/v1/blessing_slots', {
       method: 'POST',
       headers: {
-        'apikey': cfg.anonKey,
-        'Authorization': 'Bearer ' + cfg.anonKey,
+        'apikey': cleanKey,
         'Content-Type': 'application/json',
         'Prefer': 'resolution=merge-duplicates'
       },
