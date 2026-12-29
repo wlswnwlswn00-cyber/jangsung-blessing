@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>2027년 신년축복기도</title>
-  <script src="https://unpkg.com"></script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; background: #f1f5f9; color: #1e293b; padding: 20px 14px; line-height: 1.5; }
@@ -85,11 +84,22 @@
     let allSlots = {};
     let currentSelectedDate = null;
 
+    function loadScript() {
+      return new Promise((resolve, reject) => {
+        if (window.supabase) return resolve();
+        const s = document.createElement('script');
+        s.src = 'https://jsdelivr.net' + '@supabase/supabase-js@2';
+        s.onload = resolve;
+        s.onerror = () => reject(new Error('라이브러리 로드 실패'));
+        document.head.appendChild(s);
+      });
+    }
+
     async function initSupabase() {
+      await loadScript();
       const res = await fetch('/api/config');
       if (!res.ok) throw new Error('서버 설정 로드 실패');
       const { url, anonKey } = await res.json();
-      if (!window.supabase) throw new Error('DB 연결 도구 로드 실패');
       supabaseClient = window.supabase.createClient(url, anonKey);
     }
 
@@ -201,9 +211,3 @@
         const nameInput = document.createElement('input');
         nameInput.type = 'text';
         nameInput.placeholder = '이름';
-        nameInput.id = 'name_' + i;
-        nameInput.value = existing.name;
-        const parishInput = document.createElement('input');
-        parishInput.type = 'text';
-        parishInput.placeholder = '교구';
-        parishInput.id = 'parish_' + i;
