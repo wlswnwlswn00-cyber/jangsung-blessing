@@ -111,7 +111,6 @@
       background: #dc2626;
     }
 
-    /* 두 번째 화면 (상세 입력) */
     .hidden { display: none !important; }
     .top-bar {
       display: flex;
@@ -199,7 +198,6 @@
       <p id="subDesc">신청하실 날짜(수요일 · 금요일)를 선택해 주세요.</p>
     </div>
 
-    <!-- 첫 번째 화면: 달력 -->
     <div id="calendarView">
       <div id="loadingBanner" style="text-align:center; padding:12px; color:#2563eb; font-weight:600;">
         신청 현황을 불러오는 중입니다...
@@ -207,7 +205,6 @@
       <div id="calendarsContainer"></div>
     </div>
 
-    <!-- 두 번째 화면: 날짜별 10명 입력 -->
     <div id="detailView" class="hidden">
       <div class="top-bar">
         <button type="button" class="back-btn" id="backBtn">← 달력으로 돌아가기</button>
@@ -242,7 +239,7 @@
     };
 
     let supabaseClient = null;
-    let allSlots = {}; // key: "2027-01-06_1" -> { name, parish }
+    let allSlots = {};
     let currentSelectedDate = null;
 
     async function initSupabase() {
@@ -268,7 +265,7 @@
         });
         banner.classList.add('hidden');
       } catch (e) {
-        banner.textContent = '데이터 불러오기 오류: Supabase에 blessing_slots 테이블이 생성되었는지 확인해 주세요.';
+        banner.textContent = '데이터 불러오기 오류: ' + (e.message || '설정을 확인해 주세요.');
         banner.style.color = '#dc2626';
       }
       renderCalendars();
@@ -287,7 +284,6 @@
       const container = document.getElementById('calendarsContainer');
       container.innerHTML = '';
 
-      // 2027년 1월(1일=금요일, index 5), 2027년 2월(1일=월요일, index 1)
       const months = [
         { year: 2027, month: 1, label: '2027년 1월', firstDay: 5, daysInMonth: 31 },
         { year: 2027, month: 2, label: '2027년 2월', firstDay: 1, daysInMonth: 28 }
@@ -358,3 +354,6 @@
       currentSelectedDate = dateStr;
       document.getElementById('calendarView').classList.add('hidden');
       document.getElementById('detailView').classList.remove('hidden');
+      document.getElementById('subDesc').textContent = '이름과 교구를 입력한 뒤 아래 저장하기 버튼을 눌러주세요.';
+      document.getElementById('detailDateTitle').textContent = TARGET_DATES[dateStr];
+
