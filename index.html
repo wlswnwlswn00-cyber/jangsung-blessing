@@ -4,17 +4,197 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>신년축복기도 신청</title>
+  <script src="https://jsdelivr.net"></script>
   <style>
-    body { font-family: sans-serif; text-align: center; padding: 60px 20px; background: #f8fafc; color: #1e293b; }
-    .box { max-width: 480px; margin: 0 auto; background: #fff; padding: 32px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
-    h1 { font-size: 24px; margin-bottom: 12px; }
-    p { color: #475569; line-height: 1.6; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      background: #f1f5f9;
+      color: #1e293b;
+      padding: 24px 16px;
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 500px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 32px 24px;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 28px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .header h1 {
+      font-size: 24px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 8px;
+    }
+    .header p {
+      font-size: 14px;
+      color: #64748b;
+    }
+    .form-group {
+      margin-bottom: 18px;
+    }
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 6px;
+    }
+    .required {
+      color: #ef4444;
+      margin-left: 2px;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 15px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      background: #f8fafc;
+      transition: border-color 0.2s, background 0.2s;
+      font-family: inherit;
+    }
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: #2563eb;
+      background: #ffffff;
+    }
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+    button {
+      width: 100%;
+      padding: 15px;
+      font-size: 16px;
+      font-weight: 700;
+      color: #ffffff;
+      background: #2563eb;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: background 0.2s;
+    }
+    button:hover { background: #1d4ed8; }
+    button:disabled { background: #94a3b8; cursor: not-allowed; }
+    .message {
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      text-align: center;
+      display: none;
+    }
+    .message.success {
+      display: block;
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #bbf7d0;
+    }
+    .message.error {
+      display: block;
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+    }
   </style>
 </head>
 <body>
-  <div class="box">
-    <h1>신년축복기도 신청</h1>
-    <p>웹사이트 연결 테스트 화면입니다.<br />곧 신청 양식이 연결됩니다.</p>
+  <div class="container">
+    <div class="header">
+      <h1>신년축복기도 신청</h1>
+      <p>새해를 맞아 가정과 삶의 기도제목을 나누어 주세요.<br />접수된 기도제목은 목회자가 함께 기도합니다.</p>
+    </div>
+
+    <form id="prayerForm">
+      <div class="form-group">
+        <label for="name">성함 <span class="required">*</span></label>
+        <input type="text" id="name" placeholder="예: 홍길동" required />
+      </div>
+
+      <div class="form-group">
+        <label for="affiliation">소속 (교구 / 부서)</label>
+        <input type="text" id="affiliation" placeholder="예: 1교구 2구역 / 청년부" />
+      </div>
+
+      <div class="form-group">
+        <label for="phone">연락처</label>
+        <input type="tel" id="phone" placeholder="예: 010-1234-5678" />
+      </div>
+
+      <div class="form-group">
+        <label for="preferred_date">희망 날짜 및 시간</label>
+        <input type="text" id="preferred_date" placeholder="예: 1월 5일(주일) 오후 2시" />
+      </div>
+
+      <div class="form-group">
+        <label for="prayer_topic">기도제목 <span class="required">*</span></label>
+        <textarea id="prayer_topic" placeholder="새해 소망과 기도제목을 자유롭게 적어주세요." required></textarea>
+      </div>
+
+      <button type="submit" id="submitBtn">신년축복기도 신청하기</button>
+      <div id="statusMessage" class="message"></div>
+    </form>
   </div>
+
+  <script>
+    const form = document.getElementById('prayerForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const statusMessage = document.getElementById('statusMessage');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      submitBtn.disabled = true;
+      submitBtn.textContent = '접수 중입니다...';
+      statusMessage.className = 'message';
+      statusMessage.textContent = '';
+
+      try {
+        const configRes = await fetch('/api/config');
+        if (!configRes.ok) throw new Error('서버 설정을 불러오지 못했습니다.');
+        const { url, anonKey } = await configRes.json();
+
+        if (!url || !anonKey) {
+          throw new Error('데이터베이스 연결 키가 설정되지 않았습니다.');
+        }
+
+        const supabaseClient = window.supabase.createClient(url, anonKey);
+
+        const payload = {
+          name: document.getElementById('name').value.trim(),
+          affiliation: document.getElementById('affiliation').value.trim(),
+          phone: document.getElementById('phone').value.trim(),
+          preferred_date: document.getElementById('preferred_date').value.trim(),
+          prayer_topic: document.getElementById('prayer_topic').value.trim(),
+        };
+
+        const { error } = await supabaseClient
+          .from('prayer_requests')
+          .insert([payload]);
+
+        if (error) throw error;
+
+        statusMessage.textContent = '신년축복기도 신청이 정상적으로 접수되었습니다. 감사합니다!';
+        statusMessage.className = 'message success';
+        form.reset();
+      } catch (err) {
+        console.error(err);
+        statusMessage.textContent = '접수 중 오류가 발생했습니다: ' + (err.message || '잠시 후 다시 시도해 주세요.');
+        statusMessage.className = 'message error';
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = '신년축복기도 신청하기';
+      }
+    });
+  </script>
 </body>
 </html>
