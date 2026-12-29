@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>신년축복기도 신청</title>
+  <title>2027년 신년축복기도</title>
   <script src="https://jsdelivr.net"></script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -11,67 +11,163 @@
       font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
       background: #f1f5f9;
       color: #1e293b;
-      padding: 24px 16px;
+      padding: 20px 14px;
       line-height: 1.5;
     }
     .container {
-      max-width: 500px;
+      max-width: 680px;
       margin: 0 auto;
       background: #ffffff;
-      padding: 32px 24px;
+      padding: 28px 20px;
       border-radius: 16px;
       box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
     }
     .header {
       text-align: center;
-      margin-bottom: 28px;
-      padding-bottom: 20px;
-      border-bottom: 1px solid #e2e8f0;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 2px solid #e2e8f0;
     }
     .header h1 {
       font-size: 24px;
-      font-weight: 700;
+      font-weight: 800;
       color: #0f172a;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
     .header p {
       font-size: 14px;
       color: #64748b;
     }
-    .form-group {
-      margin-bottom: 18px;
+    .month-section {
+      margin-bottom: 28px;
     }
-    label {
-      display: block;
+    .month-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #1e3a8a;
+      margin-bottom: 12px;
+      padding-left: 4px;
+    }
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+    }
+    .day-header {
+      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 0;
+      color: #64748b;
+    }
+    .day-header.sun { color: #ef4444; }
+    .day-header.sat { color: #3b82f6; }
+    .day-cell {
+      min-height: 68px;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 6px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      background: #f8fafc;
+      color: #94a3b8;
       font-size: 14px;
-      font-weight: 600;
+    }
+    .day-cell.empty {
+      background: transparent;
+      border: none;
+    }
+    .day-cell.active {
+      background: #eff6ff;
+      border: 2px solid #3b82f6;
+      color: #1e293b;
+      cursor: pointer;
+      transition: transform 0.1s, background 0.15s;
+    }
+    .day-cell.active:hover {
+      background: #dbeafe;
+      transform: translateY(-1px);
+    }
+    .day-cell.full {
+      background: #fef2f2;
+      border-color: #ef4444;
+    }
+    .day-num {
+      font-weight: 700;
+      font-size: 15px;
+    }
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: #2563eb;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+    .day-cell.full .badge {
+      background: #dc2626;
+    }
+
+    /* 두 번째 화면 (상세 입력) */
+    .hidden { display: none !important; }
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      gap: 10px;
+    }
+    .back-btn {
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 700;
       color: #334155;
-      margin-bottom: 6px;
+      background: #e2e8f0;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
     }
-    .required {
-      color: #ef4444;
-      margin-left: 2px;
+    .back-btn:hover { background: #cbd5e1; }
+    .selected-date-title {
+      font-size: 19px;
+      font-weight: 800;
+      color: #1e3a8a;
     }
-    input, textarea {
+    .slot-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .slot-row {
+      display: grid;
+      grid-template-columns: 36px 1fr 1fr;
+      gap: 8px;
+      align-items: center;
+    }
+    .slot-num {
+      font-size: 14px;
+      font-weight: 700;
+      color: #64748b;
+      text-align: center;
+    }
+    input {
       width: 100%;
-      padding: 12px 14px;
+      padding: 11px 12px;
       font-size: 15px;
       border: 1px solid #cbd5e1;
-      border-radius: 10px;
+      border-radius: 8px;
       background: #f8fafc;
-      transition: border-color 0.2s, background 0.2s;
-      font-family: inherit;
     }
-    input:focus, textarea:focus {
+    input:focus {
       outline: none;
       border-color: #2563eb;
       background: #ffffff;
     }
-    textarea {
-      min-height: 120px;
-      resize: vertical;
-    }
-    button {
+    .save-btn {
       width: 100%;
       padding: 15px;
       font-size: 16px;
@@ -81,120 +177,184 @@
       border: none;
       border-radius: 10px;
       cursor: pointer;
-      margin-top: 8px;
-      transition: background 0.2s;
     }
-    button:hover { background: #1d4ed8; }
-    button:disabled { background: #94a3b8; cursor: not-allowed; }
-    .message {
-      margin-top: 16px;
-      padding: 14px;
-      border-radius: 10px;
-      font-size: 14px;
+    .save-btn:hover { background: #1d4ed8; }
+    .save-btn:disabled { background: #94a3b8; cursor: not-allowed; }
+    .status-msg {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 8px;
       text-align: center;
-      display: none;
+      font-size: 14px;
+      font-weight: 600;
     }
-    .message.success {
-      display: block;
-      background: #dcfce7;
-      color: #166534;
-      border: 1px solid #bbf7d0;
-    }
-    .message.error {
-      display: block;
-      background: #fee2e2;
-      color: #991b1b;
-      border: 1px solid #fecaca;
-    }
+    .status-msg.ok { background: #dcfce7; color: #166534; }
+    .status-msg.err { background: #fee2e2; color: #991b1b; }
   </style>
 </head>
 <body>
   <div class="container">
     <div class="header">
-      <h1>신년축복기도 신청</h1>
-      <p>새해를 맞아 가정과 삶의 기도제목을 나누어 주세요.<br />접수된 기도제목은 목회자가 함께 기도합니다.</p>
+      <h1>2027년 신년축복기도</h1>
+      <p id="subDesc">신청하실 날짜(수요일 · 금요일)를 선택해 주세요.</p>
     </div>
 
-    <form id="prayerForm">
-      <div class="form-group">
-        <label for="name">성함 <span class="required">*</span></label>
-        <input type="text" id="name" placeholder="예: 홍길동" required />
+    <!-- 첫 번째 화면: 달력 -->
+    <div id="calendarView">
+      <div id="loadingBanner" style="text-align:center; padding:12px; color:#2563eb; font-weight:600;">
+        신청 현황을 불러오는 중입니다...
+      </div>
+      <div id="calendarsContainer"></div>
+    </div>
+
+    <!-- 두 번째 화면: 날짜별 10명 입력 -->
+    <div id="detailView" class="hidden">
+      <div class="top-bar">
+        <button type="button" class="back-btn" id="backBtn">← 달력으로 돌아가기</button>
+        <div class="selected-date-title" id="detailDateTitle"></div>
       </div>
 
-      <div class="form-group">
-        <label for="affiliation">소속 (교구 / 부서)</label>
-        <input type="text" id="affiliation" placeholder="예: 1교구 2구역 / 청년부" />
-      </div>
+      <div class="slot-list" id="slotList"></div>
 
-      <div class="form-group">
-        <label for="phone">연락처</label>
-        <input type="tel" id="phone" placeholder="예: 010-1234-5678" />
-      </div>
-
-      <div class="form-group">
-        <label for="preferred_date">희망 날짜 및 시간</label>
-        <input type="text" id="preferred_date" placeholder="예: 1월 5일(주일) 오후 2시" />
-      </div>
-
-      <div class="form-group">
-        <label for="prayer_topic">기도제목 <span class="required">*</span></label>
-        <textarea id="prayer_topic" placeholder="새해 소망과 기도제목을 자유롭게 적어주세요." required></textarea>
-      </div>
-
-      <button type="submit" id="submitBtn">신년축복기도 신청하기</button>
-      <div id="statusMessage" class="message"></div>
-    </form>
+      <button type="button" class="save-btn" id="saveBtn">저장하기</button>
+      <div id="statusMsg" class="status-msg hidden"></div>
+    </div>
   </div>
 
   <script>
-    const form = document.getElementById('prayerForm');
-    const submitBtn = document.getElementById('submitBtn');
-    const statusMessage = document.getElementById('statusMessage');
+    const TARGET_DATES = {
+      "2027-01-06": "1월 6일 (수)",
+      "2027-01-08": "1월 8일 (금)",
+      "2027-01-13": "1월 13일 (수)",
+      "2027-01-15": "1월 15일 (금)",
+      "2027-01-20": "1월 20일 (수)",
+      "2027-01-22": "1월 22일 (금)",
+      "2027-01-27": "1월 27일 (수)",
+      "2027-01-29": "1월 29일 (금)",
+      "2027-02-03": "2월 3일 (수)",
+      "2027-02-05": "2월 5일 (금)",
+      "2027-02-10": "2월 10일 (수)",
+      "2027-02-12": "2월 12일 (금)",
+      "2027-02-17": "2월 17일 (수)",
+      "2027-02-19": "2월 19일 (금)",
+      "2027-02-24": "2월 24일 (수)",
+      "2027-02-26": "2월 26일 (금)"
+    };
 
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      submitBtn.disabled = true;
-      submitBtn.textContent = '접수 중입니다...';
-      statusMessage.className = 'message';
-      statusMessage.textContent = '';
+    let supabaseClient = null;
+    let allSlots = {}; // key: "2027-01-06_1" -> { name, parish }
+    let currentSelectedDate = null;
 
+    async function initSupabase() {
+      const res = await fetch('/api/config');
+      if (!res.ok) throw new Error('설정 로드 실패');
+      const { url, anonKey } = await res.json();
+      supabaseClient = window.supabase.createClient(url, anonKey);
+    }
+
+    async function loadAllData() {
+      const banner = document.getElementById('loadingBanner');
+      banner.classList.remove('hidden');
       try {
-        const configRes = await fetch('/api/config');
-        if (!configRes.ok) throw new Error('서버 설정을 불러오지 못했습니다.');
-        const { url, anonKey } = await configRes.json();
-
-        if (!url || !anonKey) {
-          throw new Error('데이터베이스 연결 키가 설정되지 않았습니다.');
-        }
-
-        const supabaseClient = window.supabase.createClient(url, anonKey);
-
-        const payload = {
-          name: document.getElementById('name').value.trim(),
-          affiliation: document.getElementById('affiliation').value.trim(),
-          phone: document.getElementById('phone').value.trim(),
-          preferred_date: document.getElementById('preferred_date').value.trim(),
-          prayer_topic: document.getElementById('prayer_topic').value.trim(),
-        };
-
-        const { error } = await supabaseClient
-          .from('prayer_requests')
-          .insert([payload]);
-
+        if (!supabaseClient) await initSupabase();
+        const { data, error } = await supabaseClient
+          .from('blessing_slots')
+          .select('*');
         if (error) throw error;
 
-        statusMessage.textContent = '신년축복기도 신청이 정상적으로 접수되었습니다. 감사합니다!';
-        statusMessage.className = 'message success';
-        form.reset();
-      } catch (err) {
-        console.error(err);
-        statusMessage.textContent = '접수 중 오류가 발생했습니다: ' + (err.message || '잠시 후 다시 시도해 주세요.');
-        statusMessage.className = 'message error';
-      } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = '신년축복기도 신청하기';
+        allSlots = {};
+        (data || []).forEach(row => {
+          allSlots[row.id] = { name: row.name || '', parish: row.parish || '' };
+        });
+        banner.classList.add('hidden');
+      } catch (e) {
+        banner.textContent = '데이터 불러오기 오류: Supabase에 blessing_slots 테이블이 생성되었는지 확인해 주세요.';
+        banner.style.color = '#dc2626';
       }
-    });
-  </script>
-</body>
-</html>
+      renderCalendars();
+    }
+
+    function getFilledCount(dateStr) {
+      let count = 0;
+      for (let i = 1; i <= 10; i++) {
+        const item = allSlots[`${dateStr}_${i}`];
+        if (item && item.name.trim() !== '') count++;
+      }
+      return count;
+    }
+
+    function renderCalendars() {
+      const container = document.getElementById('calendarsContainer');
+      container.innerHTML = '';
+
+      // 2027년 1월(1일=금요일, index 5), 2027년 2월(1일=월요일, index 1)
+      const months = [
+        { year: 2027, month: 1, label: '2027년 1월', firstDay: 5, daysInMonth: 31 },
+        { year: 2027, month: 2, label: '2027년 2월', firstDay: 1, daysInMonth: 28 }
+      ];
+
+      months.forEach(m => {
+        const section = document.createElement('div');
+        section.className = 'month-section';
+
+        const title = document.createElement('div');
+        title.className = 'month-title';
+        title.textContent = m.label;
+        section.appendChild(title);
+
+        const grid = document.createElement('div');
+        grid.className = 'calendar-grid';
+
+        const weekdays = ['일', '월', '화', '수', '목', '금', '토'];
+        weekdays.forEach((d, idx) => {
+          const dh = document.createElement('div');
+          dh.className = 'day-header' + (idx === 0 ? ' sun' : idx === 6 ? ' sat' : '');
+          dh.textContent = d;
+          grid.appendChild(dh);
+        });
+
+        for (let i = 0; i < m.firstDay; i++) {
+          const empty = document.createElement('div');
+          empty.className = 'day-cell empty';
+          grid.appendChild(empty);
+        }
+
+        for (let day = 1; day <= m.daysInMonth; day++) {
+          const mm = String(m.month).padStart(2, '0');
+          const dd = String(day).padStart(2, '0');
+          const dateStr = `${m.year}-${mm}-${dd}`;
+          const isTarget = Boolean(TARGET_DATES[dateStr]);
+
+          const cell = document.createElement('div');
+          cell.className = 'day-cell';
+
+          const numEl = document.createElement('div');
+          numEl.className = 'day-num';
+          numEl.textContent = day;
+          cell.appendChild(numEl);
+
+          if (isTarget) {
+            const count = getFilledCount(dateStr);
+            cell.classList.add('active');
+            if (count >= 10) cell.classList.add('full');
+
+            const badge = document.createElement('div');
+            badge.className = 'badge';
+            badge.textContent = `${count}/10명`;
+            cell.appendChild(badge);
+
+            cell.addEventListener('click', () => openDetail(dateStr));
+          }
+
+          grid.appendChild(cell);
+        }
+
+        section.appendChild(grid);
+        container.appendChild(section);
+      });
+    }
+
+    function openDetail(dateStr) {
+      currentSelectedDate = dateStr;
+      document.getElementById('calendarView').classList.add('hidden');
+      document.getElementById('detailView').classList.remove('hidden');
