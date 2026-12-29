@@ -7,186 +7,39 @@
   <script src="https://jsdelivr.net"></script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-      background: #f1f5f9;
-      color: #1e293b;
-      padding: 20px 14px;
-      line-height: 1.5;
-    }
-    .container {
-      max-width: 680px;
-      margin: 0 auto;
-      background: #ffffff;
-      padding: 28px 20px;
-      border-radius: 16px;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
-    }
-    .header {
-      text-align: center;
-      margin-bottom: 24px;
-      padding-bottom: 16px;
-      border-bottom: 2px solid #e2e8f0;
-    }
-    .header h1 {
-      font-size: 24px;
-      font-weight: 800;
-      color: #0f172a;
-      margin-bottom: 6px;
-    }
-    .header p {
-      font-size: 14px;
-      color: #64748b;
-    }
-    .month-section {
-      margin-bottom: 28px;
-    }
-    .month-title {
-      font-size: 18px;
-      font-weight: 700;
-      color: #1e3a8a;
-      margin-bottom: 12px;
-      padding-left: 4px;
-    }
-    .calendar-grid {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 6px;
-    }
-    .day-header {
-      text-align: center;
-      font-size: 13px;
-      font-weight: 700;
-      padding: 6px 0;
-      color: #64748b;
-    }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; background: #f1f5f9; color: #1e293b; padding: 20px 14px; line-height: 1.5; }
+    .container { max-width: 680px; margin: 0 auto; background: #ffffff; padding: 28px 20px; border-radius: 16px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06); }
+    .header { text-align: center; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 2px solid #e2e8f0; }
+    .header h1 { font-size: 24px; font-weight: 800; color: #0f172a; margin-bottom: 6px; }
+    .header p { font-size: 14px; color: #64748b; }
+    .month-section { margin-bottom: 28px; }
+    .month-title { font-size: 18px; font-weight: 700; color: #1e3a8a; margin-bottom: 12px; padding-left: 4px; }
+    .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+    .day-header { text-align: center; font-size: 13px; font-weight: 700; padding: 6px 0; color: #64748b; }
     .day-header.sun { color: #ef4444; }
     .day-header.sat { color: #3b82f6; }
-    .day-cell {
-      min-height: 68px;
-      border: 1px solid #e2e8f0;
-      border-radius: 10px;
-      padding: 6px 4px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      background: #f8fafc;
-      color: #94a3b8;
-      font-size: 14px;
-    }
-    .day-cell.empty {
-      background: transparent;
-      border: none;
-    }
-    .day-cell.active {
-      background: #eff6ff;
-      border: 2px solid #3b82f6;
-      color: #1e293b;
-      cursor: pointer;
-      transition: transform 0.1s, background 0.15s;
-    }
-    .day-cell.active:hover {
-      background: #dbeafe;
-      transform: translateY(-1px);
-    }
-    .day-cell.full {
-      background: #fef2f2;
-      border-color: #ef4444;
-    }
-    .day-num {
-      font-weight: 700;
-      font-size: 15px;
-    }
-    .badge {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 6px;
-      border-radius: 999px;
-      background: #2563eb;
-      color: #ffffff;
-      white-space: nowrap;
-    }
-    .day-cell.full .badge {
-      background: #dc2626;
-    }
-
+    .day-cell { min-height: 68px; border: 1px solid #e2e8f0; border-radius: 10px; padding: 6px 4px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; background: #f8fafc; color: #94a3b8; font-size: 14px; }
+    .day-cell.empty { background: transparent; border: none; }
+    .day-cell.active { background: #eff6ff; border: 2px solid #3b82f6; color: #1e293b; cursor: pointer; }
+    .day-cell.active:hover { background: #dbeafe; }
+    .day-cell.full { background: #fef2f2; border-color: #ef4444; }
+    .day-num { font-weight: 700; font-size: 15px; }
+    .badge { font-size: 11px; font-weight: 700; padding: 2px 6px; border-radius: 999px; background: #2563eb; color: #ffffff; white-space: nowrap; }
+    .day-cell.full .badge { background: #dc2626; }
     .hidden { display: none !important; }
-    .top-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 20px;
-      gap: 10px;
-    }
-    .back-btn {
-      padding: 10px 16px;
-      font-size: 14px;
-      font-weight: 700;
-      color: #334155;
-      background: #e2e8f0;
-      border: none;
-      border-radius: 10px;
-      cursor: pointer;
-    }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; gap: 10px; }
+    .back-btn { padding: 10px 16px; font-size: 14px; font-weight: 700; color: #334155; background: #e2e8f0; border: none; border-radius: 10px; cursor: pointer; }
     .back-btn:hover { background: #cbd5e1; }
-    .selected-date-title {
-      font-size: 19px;
-      font-weight: 800;
-      color: #1e3a8a;
-    }
-    .slot-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-bottom: 20px;
-    }
-    .slot-row {
-      display: grid;
-      grid-template-columns: 36px 1fr 1fr;
-      gap: 8px;
-      align-items: center;
-    }
-    .slot-num {
-      font-size: 14px;
-      font-weight: 700;
-      color: #64748b;
-      text-align: center;
-    }
-    input {
-      width: 100%;
-      padding: 11px 12px;
-      font-size: 15px;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      background: #f8fafc;
-    }
-    input:focus {
-      outline: none;
-      border-color: #2563eb;
-      background: #ffffff;
-    }
-    .save-btn {
-      width: 100%;
-      padding: 15px;
-      font-size: 16px;
-      font-weight: 700;
-      color: #ffffff;
-      background: #2563eb;
-      border: none;
-      border-radius: 10px;
-      cursor: pointer;
-    }
+    .selected-date-title { font-size: 19px; font-weight: 800; color: #1e3a8a; }
+    .slot-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+    .slot-row { display: grid; grid-template-columns: 36px 1fr 1fr; gap: 8px; align-items: center; }
+    .slot-num { font-size: 14px; font-weight: 700; color: #64748b; text-align: center; }
+    input { width: 100%; padding: 11px 12px; font-size: 15px; border: 1px solid #cbd5e1; border-radius: 8px; background: #f8fafc; }
+    input:focus { outline: none; border-color: #2563eb; background: #ffffff; }
+    .save-btn { width: 100%; padding: 15px; font-size: 16px; font-weight: 700; color: #ffffff; background: #2563eb; border: none; border-radius: 10px; cursor: pointer; }
     .save-btn:hover { background: #1d4ed8; }
     .save-btn:disabled { background: #94a3b8; cursor: not-allowed; }
-    .status-msg {
-      margin-top: 14px;
-      padding: 12px;
-      border-radius: 8px;
-      text-align: center;
-      font-size: 14px;
-      font-weight: 600;
-    }
+    .status-msg { margin-top: 14px; padding: 12px; border-radius: 8px; text-align: center; font-size: 14px; font-weight: 600; }
     .status-msg.ok { background: #dcfce7; color: #166534; }
     .status-msg.err { background: #fee2e2; color: #991b1b; }
   </style>
@@ -210,9 +63,7 @@
         <button type="button" class="back-btn" id="backBtn">← 달력으로 돌아가기</button>
         <div class="selected-date-title" id="detailDateTitle"></div>
       </div>
-
       <div class="slot-list" id="slotList"></div>
-
       <button type="button" class="save-btn" id="saveBtn">저장하기</button>
       <div id="statusMsg" class="status-msg hidden"></div>
     </div>
@@ -220,22 +71,14 @@
 
   <script>
     const TARGET_DATES = {
-      "2027-01-06": "1월 6일 (수)",
-      "2027-01-08": "1월 8일 (금)",
-      "2027-01-13": "1월 13일 (수)",
-      "2027-01-15": "1월 15일 (금)",
-      "2027-01-20": "1월 20일 (수)",
-      "2027-01-22": "1월 22일 (금)",
-      "2027-01-27": "1월 27일 (수)",
-      "2027-01-29": "1월 29일 (금)",
-      "2027-02-03": "2월 3일 (수)",
-      "2027-02-05": "2월 5일 (금)",
-      "2027-02-10": "2월 10일 (수)",
-      "2027-02-12": "2월 12일 (금)",
-      "2027-02-17": "2월 17일 (수)",
-      "2027-02-19": "2월 19일 (금)",
-      "2027-02-24": "2월 24일 (수)",
-      "2027-02-26": "2월 26일 (금)"
+      "2027-01-06": "1월 6일 (수)", "2027-01-08": "1월 8일 (금)",
+      "2027-01-13": "1월 13일 (수)", "2027-01-15": "1월 15일 (금)",
+      "2027-01-20": "1월 20일 (수)", "2027-01-22": "1월 22일 (금)",
+      "2027-01-27": "1월 27일 (수)", "2027-01-29": "1월 29일 (금)",
+      "2027-02-03": "2월 3일 (수)", "2027-02-05": "2월 5일 (금)",
+      "2027-02-10": "2월 10일 (수)", "2027-02-12": "2월 12일 (금)",
+      "2027-02-17": "2월 17일 (수)", "2027-02-19": "2월 19일 (금)",
+      "2027-02-24": "2월 24일 (수)", "2027-02-26": "2월 26일 (금)"
     };
 
     let supabaseClient = null;
@@ -246,6 +89,7 @@
       const res = await fetch('/api/config');
       if (!res.ok) throw new Error('설정 로드 실패');
       const { url, anonKey } = await res.json();
+      if (!window.supabase) throw new Error('라이브러리 로드 실패');
       supabaseClient = window.supabase.createClient(url, anonKey);
     }
 
@@ -254,18 +98,15 @@
       banner.classList.remove('hidden');
       try {
         if (!supabaseClient) await initSupabase();
-        const { data, error } = await supabaseClient
-          .from('blessing_slots')
-          .select('*');
+        const { data, error } = await supabaseClient.from('blessing_slots').select('*');
         if (error) throw error;
-
         allSlots = {};
         (data || []).forEach(row => {
           allSlots[row.id] = { name: row.name || '', parish: row.parish || '' };
         });
         banner.classList.add('hidden');
       } catch (e) {
-        banner.textContent = '데이터 불러오기 오류: ' + (e.message || '설정을 확인해 주세요.');
+        banner.textContent = '연결 확인 필요: ' + (e.message || '설정을 확인해 주세요.');
         banner.style.color = '#dc2626';
       }
       renderCalendars();
@@ -274,7 +115,7 @@
     function getFilledCount(dateStr) {
       let count = 0;
       for (let i = 1; i <= 10; i++) {
-        const item = allSlots[`${dateStr}_${i}`];
+        const item = allSlots[dateStr + '_' + i];
         if (item && item.name.trim() !== '') count++;
       }
       return count;
@@ -283,16 +124,13 @@
     function renderCalendars() {
       const container = document.getElementById('calendarsContainer');
       container.innerHTML = '';
-
       const months = [
         { year: 2027, month: 1, label: '2027년 1월', firstDay: 5, daysInMonth: 31 },
         { year: 2027, month: 2, label: '2027년 2월', firstDay: 1, daysInMonth: 28 }
       ];
-
       months.forEach(m => {
         const section = document.createElement('div');
         section.className = 'month-section';
-
         const title = document.createElement('div');
         title.className = 'month-title';
         title.textContent = m.label;
@@ -300,7 +138,6 @@
 
         const grid = document.createElement('div');
         grid.className = 'calendar-grid';
-
         const weekdays = ['일', '월', '화', '수', '목', '금', '토'];
         weekdays.forEach((d, idx) => {
           const dh = document.createElement('div');
@@ -308,22 +145,19 @@
           dh.textContent = d;
           grid.appendChild(dh);
         });
-
         for (let i = 0; i < m.firstDay; i++) {
           const empty = document.createElement('div');
           empty.className = 'day-cell empty';
           grid.appendChild(empty);
         }
-
         for (let day = 1; day <= m.daysInMonth; day++) {
           const mm = String(m.month).padStart(2, '0');
           const dd = String(day).padStart(2, '0');
-          const dateStr = `${m.year}-${mm}-${dd}`;
+          const dateStr = m.year + '-' + mm + '-' + dd;
           const isTarget = Boolean(TARGET_DATES[dateStr]);
 
           const cell = document.createElement('div');
           cell.className = 'day-cell';
-
           const numEl = document.createElement('div');
           numEl.className = 'day-num';
           numEl.textContent = day;
@@ -333,18 +167,14 @@
             const count = getFilledCount(dateStr);
             cell.classList.add('active');
             if (count >= 10) cell.classList.add('full');
-
             const badge = document.createElement('div');
             badge.className = 'badge';
-            badge.textContent = `${count}/10명`;
+            badge.textContent = count + '/10명';
             cell.appendChild(badge);
-
             cell.addEventListener('click', () => openDetail(dateStr));
           }
-
           grid.appendChild(cell);
         }
-
         section.appendChild(grid);
         container.appendChild(section);
       });
@@ -356,4 +186,24 @@
       document.getElementById('detailView').classList.remove('hidden');
       document.getElementById('subDesc').textContent = '이름과 교구를 입력한 뒤 아래 저장하기 버튼을 눌러주세요.';
       document.getElementById('detailDateTitle').textContent = TARGET_DATES[dateStr];
+      const statusMsg = document.getElementById('statusMsg');
+      statusMsg.className = 'status-msg hidden';
 
+      const slotList = document.getElementById('slotList');
+      slotList.innerHTML = '';
+      for (let i = 1; i <= 10; i++) {
+        const existing = allSlots[dateStr + '_' + i] || { name: '', parish: '' };
+        const row = document.createElement('div');
+        row.className = 'slot-row';
+        const num = document.createElement('div');
+        num.className = 'slot-num';
+        num.textContent = i + '.';
+        const nameInput = document.createElement('input');
+        nameInput.type = 'text';
+        nameInput.placeholder = '이름';
+        nameInput.id = 'name_' + i;
+        nameInput.value = existing.name;
+        const parishInput = document.createElement('input');
+        parishInput.type = 'text';
+        parishInput.placeholder = '교구';
+        parishInput.id = 'parish_' + i;
